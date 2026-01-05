@@ -57,17 +57,29 @@ const App = () => {
 
   if (loading) {
     return (
-      <div style={{ margin: "20px" }}>
-        <p>Loading...</p>
+      <div className="min-h-screen bg-gray-200 flex items-center justify-center">
+        <div className="text-center bg-white p-8 rounded-lg border-2 border-gray-400 shadow-lg">
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent mb-4"></div>
+          <p className="text-gray-900 text-lg font-bold">Loading...</p>
+        </div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div style={{ margin: "20px" }}>
-        <p>Error: {error}</p>
-        <button onClick={() => window.location.reload()}>Retry</button>
+      <div className="min-h-screen bg-gray-200 flex items-center justify-center px-4">
+        <div className="text-center max-w-md bg-white p-8 rounded-lg border-2 border-red-500 shadow-lg">
+          <div className="text-red-600 text-5xl mb-4 font-bold">⚠️</div>
+          <p className="text-gray-900 text-xl font-bold mb-2">Error</p>
+          <p className="text-gray-800 mb-6 font-semibold">{error}</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-bold shadow-md"
+          >
+            Retry
+          </button>
+        </div>
       </div>
     );
   }
