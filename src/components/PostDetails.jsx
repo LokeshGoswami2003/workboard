@@ -13,14 +13,14 @@ const PostDetails = ({ post, comments, users, onBack }) => {
     return user ? user.name : email;
   };
 
-  // if (!post) {
-  //   return (
-  //     <div style={{ margin: "20px" }}>
-  //       <p>Post not found.</p>
-  //       <button onClick={onBack}>Back to Posts</button>
-  //     </div>
-  //   );
-  // }
+  if (!post) {
+    return (
+      <div style={{ margin: "20px" }}>
+        <p>Post not found.</p>
+        <button onClick={onBack}>Back to Posts</button>
+      </div>
+    );
+  }
 
   const postComments = comments.filter((comment) => comment.postId === post.id);
 
