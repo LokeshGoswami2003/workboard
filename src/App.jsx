@@ -8,15 +8,13 @@ const App = () => {
   const [users, setUsers] = useState([]);
   const [selectedPostId, setSelectedPostId] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        setError(null);
-
         // getting all data in parallel
         const [postsRes, commentsRes, usersRes] = await Promise.all([
           fetch("https://jsonplaceholder.typicode.com/posts"),
@@ -66,24 +64,6 @@ const App = () => {
     );
   }
 
-  if (error) {
-    return (
-      <div className="min-h-screen bg-gray-200 flex items-center justify-center px-4">
-        <div className="text-center max-w-md bg-white p-8 rounded-lg border-2 border-red-500 shadow-lg">
-          <div className="text-red-600 text-5xl mb-4 font-bold">⚠️</div>
-          <p className="text-gray-900 text-xl font-bold mb-2">Error</p>
-          <p className="text-gray-800 mb-6 font-semibold">{error}</p>
-          <button
-            onClick={() => window.location.reload()}
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-bold shadow-md"
-          >
-            Retry
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div>
       {selectedPostId ? (
@@ -100,6 +80,8 @@ const App = () => {
           onPostClick={handlePostClick}
           searchTerm={searchTerm}
           onSearchChange={setSearchTerm}
+          currentPage={currentPage}
+          onPageChange={setCurrentPage}
         />
       )}
     </div>
